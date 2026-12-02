@@ -40,3 +40,6 @@ body:has(.auth-polish) main{background:#f7f4e9}
 .auth-callback.auth-polish .kicker{justify-content:center}
 @media(max-width:800px){.auth-shell.auth-polish{gap:28px;padding:32px 20px 54px}.auth-polish .auth-intro{padding-top:0;text-align:left}.auth-polish .auth-intro h1{font-size:42px}.auth-polish .auth-intro p{margin:0;max-width:none;font-size:16px}.auth-shell .auth-postcard{display:none}.auth-polish .auth-card{padding:26px}.auth-polish .auth-card h2{font-size:29px}.auth-callback.auth-polish{padding:42px 24px 60px}}
 @media(max-width:360px){.auth-shell.auth-polish{padding-left:16px;padding-right:16px}.auth-polish .auth-card{padding:22px}.auth-polish .auth-intro h1{font-size:37px}}
+
+/* Keep password recovery visible and easy to tap on every screen size. */
+.auth-polish .auth-forgot-password{display:inline-flex;align-self:flex-start;align-items:center;min-height:44px;color:#123e30;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
