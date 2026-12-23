@@ -50,12 +50,12 @@ Plain runtime variable names and values:
 
 - `QUICK_READ_MODE` = `manual` to enable the protected generation endpoint. Absent/other value disables generation.
 - `QUICK_READ_PROVIDER` = `openai` (only implemented adapter; others fail closed).
-- `QUICK_READ_MODEL` = `gpt-5-mini` (supported structured-output model; configurable, not hardcoded). Choose a supported Responses/strict-schema model accessible to the project. A future model/schema change can also use a new formatter version to explicitly invalidate stored outputs; a model variable change alone does not regenerate unchanged ready jobs.
+- `QUICK_READ_MODEL` = `gpt-6.1-terra` (supported structured-output model; configurable, not hardcoded). Choose a supported Responses/strict-schema model accessible to the project. A future model/schema change can also use a new formatter version to explicitly invalidate stored outputs; a model variable change alone does not regenerate unchanged ready jobs.
 - `QUICK_READ_BATCH_ENABLED` = `false` for the acceptance rollout. The batch endpoint is independently disabled unless exactly `true`.
 
 Save/apply runtime settings using your existing Cloudflare deployment flow. Setting secrets does not apply Supabase SQL. Applying SQL does not deploy Worker code.
 
-Current API references: https://developers.openai.com/api/docs/guides/structured-outputs and https://developers.openai.com/api/docs/models/gpt-5-mini . Model access, cost and real generation latency remain to be verified with your OpenAI project.
+Current API references: https://developers.openai.com/api/docs/guides/structured-outputs and https://developers.openai.com/api/docs/models/gpt-6.1-terra . Model access, cost and real generation latency remain to be verified with your OpenAI project.
 
 ## 4. Generate ONE real coordinator job, after all three setup steps
 
@@ -104,6 +104,6 @@ where job_id = '37688';
 ```
 
 3. Respect the current retry_after; do not clear cooldown or edit the cache to force a retry. The supplied record's retry_after was October 4, 2026 at 11:30:52 UTC (7:30:52 PM Asia/Manila). Recheck the row for a newer cooldown. After deployment and cooldown, the operator may manually run the ONE-job command in section 4 above. This patch does not run it.
-4. Expect ready, then inspect /jobs/37688: finding answers remains in Requirements; the full AI-generated/incomplete-answer auto-rejection warning and pre-employment screening appear in Application Notes. Verify seasonal hours, equipment/backup, authorization/no sponsorship, benefits and unchanged Original. Inspect the private row for ready, error_code null, model gpt-5-mini, formatter source-organizer-v2 and schema 2. A subsequent operator request should be unchanged. If it fails again, inspect error_code and retry_after before any further request; no automatic retry or batch rollout.
+4. Expect ready, then inspect /jobs/37688: finding answers remains in Requirements; the full AI-generated/incomplete-answer auto-rejection warning and pre-employment screening appear in Application Notes. Verify seasonal hours, equipment/backup, authorization/no sponsorship, benefits and unchanged Original. Inspect the private row for ready, error_code null, model gpt-6.1-terra, formatter source-organizer-v2 and schema 2. A subsequent operator request should be unchanged. If it fails again, inspect error_code and retry_after before any further request; no automatic retry or batch rollout.
 
 Local validation for this correction: 30/30 focused Quick Read tests pass; full suite has 98 passed, 5 failed and 4 skipped (107 total). All five failures reproduce on the untouched baseline: four existing worker/frontend assertions and daily-digest.test.js expecting disabled while the current checked-in configuration is enabled. Wrangler deployment dry-run passes. No deployment, production database access, real provider request or retry occurred.
