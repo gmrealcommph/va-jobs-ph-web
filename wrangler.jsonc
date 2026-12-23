@@ -27,7 +27,7 @@
     "QUICK_READ_AUTO_ENABLED": "true",
     "QUICK_READ_BATCH_ENABLED": "true",
     "QUICK_READ_MODE": "manual",
-    "QUICK_READ_MODEL": "gpt-5-mini",
+    "QUICK_READ_MODEL": "gpt-6.1-terra",
     "QUICK_READ_PROVIDER": "openai",
     "SITE_URL": "https://veeays.com",
     "STRONG_MATCH_MODE": "enabled",
