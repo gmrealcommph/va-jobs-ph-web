@@ -1,5 +1,5 @@
-const DAILY_LIMIT_USD = 0.50;
-const REQUEST_HOLD_USD = 0.14;
+const DAILY_LIMIT_USD = 0.30;
+const REQUEST_HOLD_USD = 0.20;
 const DAY_SECONDS = 86400;
 
 function utcDay(now) {
